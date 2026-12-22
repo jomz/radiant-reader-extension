@@ -59,6 +59,13 @@ module ReaderHelper
     Sanitize.clean(textilize(text), Sanitize::Config::GENEROUS)
   end
 
+  # What a reader typed, made safe to put in a page or an email. A description
+  # keeps its formatting; everything else is plain text.
+  def reader_field(reader, field)
+    value = reader.send(field).to_s
+    field.to_s == 'description' ? Sanitize.clean(value, Sanitize::Config::GENEROUS) : ERB::Util.html_escape(value)
+  end
+
   def truncate_words(text='', options={})
     return '' if text.blank?
     options = {:length => options} unless options.is_a? Hash
@@ -89,11 +96,11 @@ module ReaderHelper
   def message_preview(subject, body, reader)
     preview = <<EOM
 From: #{current_user.name} &lt;#{current_user.email}&gt;
-To: #{reader.preferred_name} &lt;#{reader.email}&gt;
+To: #{h(reader.preferred_name)} &lt;#{h(reader.email)}&gt;
 Date: #{Time.now.to_date.to_s :long}
 <strong>Subject: #{subject}</strong>
 
-Dear #{reader.preferred_name},
+Dear #{h(reader.preferred_name)},
 
 #{body}
 

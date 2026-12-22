@@ -51,7 +51,7 @@ module MessageTags
       <pre><code><r:recipient:#{field} /></code></pre>
     }
     tag "recipient:#{field}" do |tag|
-      tag.locals.recipient.send(field)
+      reader_field(tag.locals.recipient, field)
     end
   end
   
@@ -60,7 +60,7 @@ module MessageTags
     <pre><code><r:reader:organisation /></code></pre>
   }
   tag "recipient:organisation" do |tag|
-    tag.locals.recipient.post_organisation
+    reader_field(tag.locals.recipient, :post_organisation)
   end
 
   desc %{

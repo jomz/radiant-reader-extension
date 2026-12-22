@@ -7,7 +7,7 @@
         = t('reader_extension.you_are_not_shared')
   - else
     %h3
-      = link_to reader.name, reader_url(reader, :format => :vcard), :class => 'vcard', :title => t('reader_extension.directory.vcard_link')
+      = link_to h(reader.name), reader_url(reader, :format => :vcard), :class => 'vcard', :title => t('reader_extension.directory.vcard_link')
       - if reader == current_reader
         %span.note
           = link_to t("reader_extension.edit_profile"), reader_edit_profile_url, :class => 'edit'
@@ -20,7 +20,7 @@
         - if value = reader.send(field.to_sym)
           %li
             = t("reader_extension.directory.#{field}") + ': '
-            = value
+            = h(value)
       - if reader.postal_address?
         %li
           %span.indent

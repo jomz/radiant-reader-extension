@@ -84,7 +84,7 @@ module ReaderTags
       <pre><code><r:reader:#{field} /></code></pre>
     }
     tag "reader:#{field}" do |tag|
-      tag.locals.reader.send(field) if tag.locals.reader
+      reader_field(tag.locals.reader, field) if tag.locals.reader
     end
   end
 
@@ -93,7 +93,7 @@ module ReaderTags
     <pre><code><r:reader:organisation /></code></pre>
   }
   tag "reader:organisation" do |tag|
-    tag.locals.reader.post_organisation if tag.locals.reader
+    reader_field(tag.locals.reader, :post_organisation) if tag.locals.reader
   end
 
   desc %{
@@ -154,7 +154,7 @@ module ReaderTags
       %{<div class="remote_controls"></div>}
     else
       if tag.locals.reader = Reader.current
-        welcome = %{<span class="greeting">#{I18n.t('reader_extension.navigation.greeting', :name => tag.locals.reader.preferred_informal_name)}</span>. }
+        welcome = %{<span class="greeting">#{I18n.t('reader_extension.navigation.greeting', :name => reader_field(tag.locals.reader, :preferred_informal_name))}</span>. }
         if tag.locals.reader.activated?
           welcome << %{
 #{I18n.t('reader_extension.not_you')} <a href="#{reader_logout_path}">#{I18n.t('reader_extension.navigation.log_out')}</a>.

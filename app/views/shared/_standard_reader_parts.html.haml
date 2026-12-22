@@ -20,4 +20,4 @@
   = render :partial => 'accounts/flasher'
 
 - content_for :welcome do
-  =t("reader_extension.welcome", :name => current_reader.name) if current_reader
+  =t("reader_extension.welcome", :name => h(current_reader.name)) if current_reader

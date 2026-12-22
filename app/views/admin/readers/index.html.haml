@@ -38,14 +38,14 @@
           - render_region :tbody, :locals => {:reader => reader} do |tbody|
             - tbody.title_cell do
               %td{:class => reader.activated? ? 'name activated' : 'name inactive'}
-                = link_to((reader.name || '(unnamed)'), edit_admin_reader_url(reader), :class => (reader.trusted? ? '' : 'untrusted'))
+                = link_to(h(reader.name || '(unnamed)'), edit_admin_reader_url(reader), :class => (reader.trusted? ? '' : 'untrusted'))
                 / %span.info
-                /   = "#{reader.nickname}"
+                /   = h(reader.nickname)
                 - unless reader.notes.blank?
                   %p.admin_notes
                     %strong
                       note:
-                    = reader.notes
+                    = h(reader.notes)
 
             - tbody.email_cell do
               %td.reader_groups

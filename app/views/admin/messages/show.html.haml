@@ -24,7 +24,7 @@
               %li{:class => name}
                 = "#{name}:"
                 %strong
-                  = value
+                  = h(value)
 
       - preview.body do
         .message_body

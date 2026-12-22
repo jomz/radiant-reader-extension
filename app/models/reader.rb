@@ -16,6 +16,24 @@ class Reader < ActiveRecord::Base
     config.validate_password_field = false
   end
 
+  # What a member may change about themselves. Everything else a form sends is
+  # dropped: groups, offices held and the link to a site login aren't theirs.
+  OWN_FIELDS = %w{honorific forename surname name nickname email password password_confirmation
+                  description phone mobile fax organisation website region contact_person physical_address
+                  post_organisation post_line1 post_line2 post_city post_province post_country postcode
+                  post_building post_street post_place post_town post_county
+                  dob dob_secret unshareable}
+
+  def self.own_fields(given)
+    (given || {}).dup.delete_if { |field, value| !OWN_FIELDS.include?(field.to_s.sub(/\(.*/m, '')) }
+  end
+
+  # Never set from any form, an administrator's included.
+  attr_protected :user_id, :site_id, :created_by_id, :updated_by_id, :activated_at,
+                 :crypted_password, :password_salt, :provisional_password, :session_token,
+                 :persistence_token, :single_access_token, :perishable_token,
+                 :membership_ids, :memberships_attributes
+
   belongs_to :user
   before_validation :combine_names
   before_update :update_user

@@ -10,6 +10,7 @@ class AccountsController < ReaderActionController
   before_filter :require_reader, :except => [:new, :create, :activate]
   before_filter :require_reader_visibility
   before_filter :ensure_groups_subscribable, :only => [:update, :create]
+  before_filter :keep_own_fields, :only => [:update, :create]
 
   def index
     respond_to do |format|
@@ -162,6 +163,15 @@ private
   def require_reader_visibility
     # more useful than a 404 but perhaps too informative?
     raise ReaderError::AccessDenied, "You do not have permission to see that person." if @reader && !@reader.visible_to?(current_reader)
+  end
+
+  # The groups have been checked by ensure_groups_subscribable.
+  def keep_own_fields
+    if given = params[:reader]
+      params[:reader] = Reader.own_fields(given)
+      params[:reader][:group_ids] = given[:group_ids] if given[:group_ids]
+    end
+    true
   end
 
   def ensure_groups_subscribable
